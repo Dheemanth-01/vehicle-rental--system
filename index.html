@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Vehicle Rental System DBMS</title>
+    <!-- Meta Description for SEO -->
+    <meta name="description" content="Manage vehicles, customers, and active rental agreements in a clean, modern DBMS dashboard.">
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Unified Glassmorphic Navigation Bar -->
+    <nav class="navbar" id="main-navbar">
+        <a href="index.html" class="nav-brand">
+            <span class="nav-logo-icon">🚗</span>
+            <div class="nav-logo-text">Auto<span>Rent</span></div>
+        </a>
+        <button class="nav-toggle" aria-label="Toggle navigation menu" id="btn-nav-toggle">
+            &#9776;
+        </button>
+        <ul class="nav-links">
+            <li class="nav-item active"><a href="index.html">Dashboard</a></li>
+            <li class="nav-item"><a href="customer.html">Customers</a></li>
+            <li class="nav-item"><a href="vehicle.html">Vehicles</a></li>
+            <li class="nav-item"><a href="rental.html">Rent</a></li>
+            <li class="nav-item"><a href="return.html">Return</a></li>
+            <li class="nav-item"><a href="records.html">Records</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="container">
+        
+        <!-- Header Banner Section -->
+        <header class="page-header">
+            <h1 class="page-title">Rental System Overview</h1>
+            <p class="page-subtitle">Real-time DBMS status, inventory summaries, and cashflow monitoring.</p>
+        </header>
+
+        <!-- KPI Statistic Counters -->
+        <section class="dashboard-grid" aria-label="Quick metrics status">
+            <div class="kpi-card green" id="card-rev">
+                <div class="kpi-info">
+                    <h3>Total Earnings</h3>
+                    <div class="kpi-val" id="kpi-revenue">$0</div>
+                </div>
+                <div class="kpi-icon-wrapper">💰</div>
+            </div>
+            
+            <div class="kpi-card blue" id="card-act">
+                <div class="kpi-info">
+                    <h3>Active Rentals</h3>
+                    <div class="kpi-val" id="kpi-active">0</div>
+                </div>
+                <div class="kpi-icon-wrapper">🔑</div>
+            </div>
+
+            <div class="kpi-card amber" id="card-veh">
+                <div class="kpi-info">
+                    <h3>Available Vehicles</h3>
+                    <div class="kpi-val" id="kpi-vehicles">0</div>
+                </div>
+                <div class="kpi-icon-wrapper">🚘</div>
+            </div>
+
+            <div class="kpi-card purple" id="card-cust">
+                <div class="kpi-info">
+                    <h3>Registered Customers</h3>
+                    <div class="kpi-val" id="kpi-customers">0</div>
+                </div>
+                <div class="kpi-icon-wrapper">👥</div>
+            </div>
+        </section>
+
+        <!-- Content Area -->
+        <div class="content-grid">
+            <article class="card" id="recent-rentals-panel">
+                <div class="card-header">
+                    <h2 class="card-title">Recent Rental Transactions</h2>
+                    <a href="records.html" class="btn btn-secondary btn-sm" id="btn-view-all-records">View All Records</a>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table" id="recent-rentals-table">
+                        <thead>
+                            <tr>
+                                <th>Rental ID</th>
+                                <th>Customer Name</th>
+                                <th>Vehicle Name</th>
+                                <th>Rental Date</th>
+                                <th>Return Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recent-rentals-body">
+                            <!-- Populated dynamically by script.js -->
+                            <tr>
+                                <td colspan="6" class="empty-state">Loading latest transactions...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+        </div>
+
+    </main>
+
+    <!-- Global Toast Alert Center -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Frontend logic controller -->
+    <script src="js/script.js"></script>
+</body>
+</html>

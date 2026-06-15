@@ -1,0 +1,6 @@
+id,name,type,rentPerDay,status
+V101,Toyota Camry,Sedan,50,Available
+V102,Ford Explorer,SUV,75,Rented
+V103,Tesla Model S,Luxury,120,Available
+V104,Harley Davidson,Bike,35,Rented
+V105,himalayan 450,Bike,650,Available

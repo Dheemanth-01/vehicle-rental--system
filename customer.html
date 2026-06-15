@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Registry | Vehicle Rental System</title>
+    <meta name="description" content="Manage and view customer records in the Vehicle Rental System database.">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar" id="main-navbar">
+        <a href="index.html" class="nav-brand">
+            <span class="nav-logo-icon">🚗</span>
+            <div class="nav-logo-text">Auto<span>Rent</span></div>
+        </a>
+        <button class="nav-toggle" aria-label="Toggle navigation menu" id="btn-nav-toggle">
+            &#9776;
+        </button>
+        <ul class="nav-links">
+            <li class="nav-item"><a href="index.html">Dashboard</a></li>
+            <li class="nav-item active"><a href="customer.html">Customers</a></li>
+            <li class="nav-item"><a href="vehicle.html">Vehicles</a></li>
+            <li class="nav-item"><a href="rental.html">Rent</a></li>
+            <li class="nav-item"><a href="return.html">Return</a></li>
+            <li class="nav-item"><a href="records.html">Records</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        
+        <header class="page-header">
+            <h1 class="page-title">Customer Registry</h1>
+            <p class="page-subtitle">Add new clients, query contact lists, and manage accounts details.</p>
+        </header>
+
+        <!-- Dynamic Grid: Form on Left (400px), Table on Right -->
+        <div class="content-grid split">
+            
+            <!-- Customer Form Card -->
+            <section class="card" id="customer-form-card" aria-labelledby="form-card-title">
+                <div class="card-header">
+                    <h2 class="card-title" id="form-card-title">Add Customer</h2>
+                </div>
+                <form id="customer-form" novalidate>
+                    <div class="form-group">
+                        <label for="cust-name" class="form-label">Full Name</label>
+                        <input type="text" id="cust-name" class="form-control" placeholder="e.g. John Doe" required>
+                        <div class="invalid-feedback">Please enter a valid customer name.</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="cust-phone" class="form-label">Phone Number</label>
+                        <input type="tel" id="cust-phone" class="form-control" placeholder="10-digit number" required>
+                        <div class="invalid-feedback">Please enter a valid 10-digit phone number.</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cust-address" class="form-label">Address</label>
+                        <textarea id="cust-address" class="form-control" placeholder="e.g. 123 Main St, Springfield" required></textarea>
+                        <div class="invalid-feedback">Please enter a billing address.</div>
+                    </div>
+
+                    <div class="btn-group">
+                        <button type="submit" class="btn btn-primary" id="btn-submit-cust">Add Customer</button>
+                        <button type="button" class="btn btn-secondary" id="btn-cancel-edit" style="display: none;">Cancel</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Customer List Card -->
+            <section class="card" id="customer-list-card" aria-label="Customer Database">
+                <div class="card-header">
+                    <h2 class="card-title">Customer Database</h2>
+                </div>
+
+                <!-- Custom Search Bar -->
+                <div class="search-bar-wrapper">
+                    <div class="search-input-container">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="search-customer" class="form-control" placeholder="Search by ID, name, phone, or address...">
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="data-table" id="customer-data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Phone</th>
+                                <th>Address</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customer-table-body">
+                            <tr>
+                                <td colspan="5" class="empty-state">Loading customer directories...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

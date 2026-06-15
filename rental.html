@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rent Vehicle | Vehicle Rental System</title>
+    <meta name="description" content="Initiate new rental agreements and estimate costs dynamically based on rental duration.">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar" id="main-navbar">
+        <a href="index.html" class="nav-brand">
+            <span class="nav-logo-icon">🚗</span>
+            <div class="nav-logo-text">Auto<span>Rent</span></div>
+        </a>
+        <button class="nav-toggle" aria-label="Toggle navigation menu" id="btn-nav-toggle">
+            &#9776;
+        </button>
+        <ul class="nav-links">
+            <li class="nav-item"><a href="index.html">Dashboard</a></li>
+            <li class="nav-item"><a href="customer.html">Customers</a></li>
+            <li class="nav-item"><a href="vehicle.html">Vehicles</a></li>
+            <li class="nav-item active"><a href="rental.html">Rent</a></li>
+            <li class="nav-item"><a href="return.html">Return</a></li>
+            <li class="nav-item"><a href="records.html">Records</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        
+        <header class="page-header">
+            <h1 class="page-title">Rent a Vehicle</h1>
+            <p class="page-subtitle">Check out a vehicle to an active customer and generate a lease record.</p>
+        </header>
+
+        <div class="content-grid" style="max-width: 600px; margin: 0 auto;">
+            
+            <!-- Rental Checkout Form Card -->
+            <section class="card" id="rental-form-card" aria-labelledby="rental-form-title">
+                <div class="card-header">
+                    <h2 class="card-title" id="rental-form-title">New Rental Agreement</h2>
+                </div>
+                <form id="rental-form" novalidate>
+                    
+                    <div class="form-group">
+                        <label for="rental-customer" class="form-label">Select Customer</label>
+                        <select id="rental-customer" class="form-control" required>
+                            <option value="">-- Choose Customer --</option>
+                            <!-- Populated dynamically by script.js -->
+                        </select>
+                        <div class="invalid-feedback">Please select a registered customer.</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rental-vehicle" class="form-label">Select Available Vehicle</label>
+                        <select id="rental-vehicle" class="form-control" required>
+                            <option value="">-- Choose Vehicle --</option>
+                            <!-- Populated dynamically by script.js -->
+                        </select>
+                        <div class="invalid-feedback">Please select an available vehicle.</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rental-date" class="form-label">Rental Date</label>
+                        <input type="date" id="rental-date" class="form-control" required>
+                        <div class="invalid-feedback">Please choose a valid lease start date.</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rental-return-date" class="form-label">Estimated Return Date</label>
+                        <input type="date" id="rental-return-date" class="form-control" required>
+                        <div class="invalid-feedback">Return date must be equal to or after the start date.</div>
+                    </div>
+
+                    <!-- Live Cost Calculator Panel -->
+                    <div class="calc-panel" id="cost-calculator-panel">
+                        <h3 class="form-label" style="margin-bottom: 15px; color: var(--accent-primary);">Live Cost Breakdown</h3>
+                        
+                        <div class="calc-row">
+                            <span>Daily Rent Rate:</span>
+                            <span id="lbl-rate" style="font-weight: 600; color: #fff;">$0.00</span>
+                        </div>
+                        <div class="calc-row">
+                            <span>Estimated Duration:</span>
+                            <span id="lbl-days" style="font-weight: 600; color: #fff;">0 days</span>
+                        </div>
+                        <div class="calc-row total">
+                            <span>Estimated Total:</span>
+                            <span id="lbl-total">$0.00</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;" id="btn-submit-rental">Process Checkout</button>
+                </form>
+            </section>
+
+        </div>
+
+    </main>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

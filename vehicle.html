@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Inventory | Vehicle Rental System</title>
+    <meta name="description" content="Add new vehicles and search the inventory database records in the Vehicle Rental System.">
+    <link class="stylesheet" rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar" id="main-navbar">
+        <a href="index.html" class="nav-brand">
+            <span class="nav-logo-icon">🚗</span>
+            <div class="nav-logo-text">Auto<span>Rent</span></div>
+        </a>
+        <button class="nav-toggle" aria-label="Toggle navigation menu" id="btn-nav-toggle">
+            &#9776;
+        </button>
+        <ul class="nav-links">
+            <li class="nav-item"><a href="index.html">Dashboard</a></li>
+            <li class="nav-item"><a href="customer.html">Customers</a></li>
+            <li class="nav-item active"><a href="vehicle.html">Vehicles</a></li>
+            <li class="nav-item"><a href="rental.html">Rent</a></li>
+            <li class="nav-item"><a href="return.html">Return</a></li>
+            <li class="nav-item"><a href="records.html">Records</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        
+        <header class="page-header">
+            <h1 class="page-title">Vehicle Fleet Inventory</h1>
+            <p class="page-subtitle">Add cars or motorbikes to the system, modify pricing, and track availability status.</p>
+        </header>
+
+        <div class="content-grid split">
+            
+            <!-- Vehicle Form Card -->
+            <section class="card" id="vehicle-form-card" aria-labelledby="form-card-title">
+                <div class="card-header">
+                    <h2 class="card-title" id="form-card-title">Add Vehicle</h2>
+                </div>
+                <form id="vehicle-form" novalidate>
+                    <div class="form-group">
+                        <label for="veh-name" class="form-label">Vehicle Name</label>
+                        <input type="text" id="veh-name" class="form-control" placeholder="e.g. Ford Mustang" required>
+                        <div class="invalid-feedback">Please enter a valid vehicle name.</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="veh-type" class="form-label">Vehicle Type</label>
+                        <select id="veh-type" class="form-control" required>
+                            <option value="">-- Select Type --</option>
+                            <option value="Sedan">Sedan</option>
+                            <option value="SUV">SUV</option>
+                            <option value="Sports">Sports</option>
+                            <option value="Bike">Bike</option>
+                            <option value="Luxury">Luxury</option>
+                        </select>
+                        <div class="invalid-feedback">Please select a vehicle classification.</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="veh-rate" class="form-label">Rent Per Day ($)</label>
+                        <input type="number" id="veh-rate" class="form-control" placeholder="Daily rate" min="1" step="0.01" required>
+                        <div class="invalid-feedback">Please enter a positive numeric daily rate.</div>
+                    </div>
+
+                    <div class="btn-group">
+                        <button type="submit" class="btn btn-primary" id="btn-submit-veh">Add Vehicle</button>
+                        <button type="button" class="btn btn-secondary" id="btn-cancel-edit" style="display: none;">Cancel</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Vehicle List Card -->
+            <section class="card" id="vehicle-list-card" aria-label="Vehicle Database">
+                <div class="card-header">
+                    <h2 class="card-title">Fleet Database</h2>
+                </div>
+
+                <!-- Custom Search Bar -->
+                <div class="search-bar-wrapper">
+                    <div class="search-input-container">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="search-vehicle" class="form-control" placeholder="Search by ID, model name, type, or status...">
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="data-table" id="vehicle-data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Type</th>
+                                <th>Rate / Day</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vehicle-table-body">
+                            <tr>
+                                <td colspan="6" class="empty-state">Loading vehicle directories...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

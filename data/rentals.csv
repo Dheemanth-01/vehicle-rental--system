@@ -1,0 +1,4 @@
+id,customerId,vehicleId,rentalDate,returnDate,totalAmount
+R101,C101,V101,2026-06-01,2026-06-05,200
+R102,C102,V102,2026-06-08,,
+R103,C104,V104,2026-06-15,,

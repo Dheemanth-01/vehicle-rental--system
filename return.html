@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Return Vehicle | Vehicle Rental System</title>
+    <meta name="description" content="Process active vehicle returns, compute final durations, and print invoices.">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar" id="main-navbar">
+        <a href="index.html" class="nav-brand">
+            <span class="nav-logo-icon">🚗</span>
+            <div class="nav-logo-text">Auto<span>Rent</span></div>
+        </a>
+        <button class="nav-toggle" aria-label="Toggle navigation menu" id="btn-nav-toggle">
+            &#9776;
+        </button>
+        <ul class="nav-links">
+            <li class="nav-item"><a href="index.html">Dashboard</a></li>
+            <li class="nav-item"><a href="customer.html">Customers</a></li>
+            <li class="nav-item"><a href="vehicle.html">Vehicles</a></li>
+            <li class="nav-item"><a href="rental.html">Rent</a></li>
+            <li class="nav-item active"><a href="return.html">Return</a></li>
+            <li class="nav-item"><a href="records.html">Records</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        
+        <header class="page-header">
+            <h1 class="page-title">Return a Vehicle</h1>
+            <p class="page-subtitle">Select an active agreement, register the return date, and finalize the total invoice.</p>
+        </header>
+
+        <div class="content-grid split">
+            
+            <!-- Return Form Card -->
+            <section class="card" id="return-form-card" aria-labelledby="return-form-title">
+                <div class="card-header">
+                    <h2 class="card-title" id="return-form-title">Return Register</h2>
+                </div>
+                <form id="return-form" novalidate>
+                    
+                    <div class="form-group">
+                        <label for="return-rental" class="form-label">Select Active Rental ID</label>
+                        <select id="return-rental" class="form-control" required>
+                            <option value="">-- Select Active Rental --</option>
+                            <!-- Populated dynamically by script.js -->
+                        </select>
+                        <div class="invalid-feedback">Please choose a rental contract.</div>
+                    </div>
+
+                    <!-- Selected Rental Metadata Display -->
+                    <div class="form-group" style="padding: 10px 0;">
+                        <h4 class="form-label" style="color: var(--text-secondary); margin-bottom: 12px;">Contract Details</h4>
+                        
+                        <div style="display: flex; flex-direction: column; gap: 8px; font-size: 0.9rem;">
+                            <div style="display: flex; justify-content: space-between;">
+                                <span style="color: var(--text-secondary);">Customer:</span>
+                                <span id="det-customer" style="font-weight: 500;">-</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between;">
+                                <span style="color: var(--text-secondary);">Vehicle:</span>
+                                <span id="det-vehicle" style="font-weight: 500;">-</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between;">
+                                <span style="color: var(--text-secondary);">Leased On:</span>
+                                <span id="det-rental-date" style="font-weight: 500;">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="return-date" class="form-label">Return Date</label>
+                        <input type="date" id="return-date" class="form-control" required>
+                        <div class="invalid-feedback">Return date must be equal to or after lease date.</div>
+                    </div>
+
+                    <!-- Live Invoice Billing Calculation -->
+                    <div class="calc-panel" id="invoice-billing-panel">
+                        <h3 class="form-label" style="margin-bottom: 15px; color: var(--accent-primary);">Billing Summary</h3>
+                        
+                        <div class="calc-row">
+                            <span>Daily Rent Rate:</span>
+                            <span id="lbl-rate" style="font-weight: 600; color: #fff;">$0.00</span>
+                        </div>
+                        <div class="calc-row">
+                            <span>Actual Lease Time:</span>
+                            <span id="lbl-days" style="font-weight: 600; color: #fff;">0 days</span>
+                        </div>
+                        <div class="calc-row total">
+                            <span>Total Due:</span>
+                            <span id="lbl-total">$0.00</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-success" style="width: 100%;" id="btn-submit-return">Complete Return</button>
+                </form>
+            </section>
+
+            <!-- Active Rentals Grid View -->
+            <section class="card" id="active-rentals-card" aria-label="Current Leases">
+                <div class="card-header">
+                    <h2 class="card-title">Current Active Leases</h2>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="data-table" id="active-rentals-table-grid">
+                        <thead>
+                            <tr>
+                                <th>Rental ID</th>
+                                <th>Customer</th>
+                                <th>Vehicle</th>
+                                <th>Leased On</th>
+                                <th>Daily Rate</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="active-rentals-table">
+                            <tr>
+                                <td colspan="6" class="empty-state">Loading active records...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
